@@ -13,6 +13,7 @@
 // System Includes
 //========================================
 
+#include <modmenu/modmenu.h>
 #include <raddebug.hpp>
 
 #include <stdlib.h> // for atof
@@ -1534,6 +1535,16 @@ void VehicleCentral::PreSubstepUpdate( float dt )
                     if(test > 0.1f)                    
                     {
                         vehicle->JumpOnHorn(test);
+                    }
+                }
+
+                if( ModMenu::GetInstance().IsFlyEnabled() &&
+                    vehicle == GetAvatarManager()->GetAvatarForPlayer(0)->GetVehicle() )
+                {
+                    test = vController->GetHorn( );
+                    if(test > 0.1f)
+                    {
+                        vehicle->FlyOnHorn(test, dt);
                     }
                 }
 
