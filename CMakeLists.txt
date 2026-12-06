@@ -177,7 +177,12 @@ else()
 		# ✅ ANDROID: obtener FFmpeg desde Prefab (AAR com.fpliu...:ffmpeg)
     # Prefab expone un paquete CMake. Normalmente se encuentra con find_package().
     find_package(ffmpeg CONFIG REQUIRED)
-
+            foreach(lib avcodec avformat avutil swresample swscale)
+            if(TARGET ffmpeg::${lib} AND NOT TARGET ffmpeg::lib${lib}.so)
+                add_library(ffmpeg::lib${lib}.so ALIAS ffmpeg::${lib})
+            endif()
+        endforeach()
+		
     # ✅ Creamos una "lista" de targets/librerías para linkear después donde toque.
     # Nota: los nombres exactos pueden variar según el paquete; si falla, te digo cómo inspeccionarlos.
     set(SRR2_FFMPEG_LIBS
