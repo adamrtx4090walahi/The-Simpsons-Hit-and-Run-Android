@@ -13,6 +13,7 @@
 // System Includes
 //========================================
 // Foundation Tech
+#include <modmenu/modmenu.h>
 #include <raddebug.hpp>
 #include <radtime.hpp>
 #include <raddebugwatch.hpp>
@@ -478,6 +479,8 @@ void GameplayContext::OnUpdate( unsigned int elapsedTime )
     if( !m_PausedAllButPresentation )
     {
         float timeins = (float)(elapsedTime) / 1000.0f;
+
+        ModMenu::GetInstance().Update( elapsedTime );
 
         BEGIN_PROFILE("GameplayManager");
         if ( m_state != S_SUSPENDED )
