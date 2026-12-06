@@ -1,4 +1,5 @@
 set(SRR2_SOURCES
+	"modmenu/modmenu.cpp"
 	"ai/actionbuttonhandler.cpp"
 	"ai/actionbuttonmanager.cpp"
 	"ai/actor/ActorAnimationUFO.cpp"
