@@ -6,7 +6,6 @@
 #if defined(RAD_ANDROID)
 #include <SDL.h>
 #include <SDL_system.h>
-#include <radfile.hpp>
 #include <sys/stat.h>
 #include <errno.h>
 #include <unistd.h>
@@ -15,24 +14,13 @@
 #define TOUCH_ASSET_LOG_TAG "SimpsonsHitAndRun"
 #define TOUCH_ASSET_LOGI(...) __android_log_print(ANDROID_LOG_INFO, TOUCH_ASSET_LOG_TAG, __VA_ARGS__)
 #define TOUCH_ASSET_LOGE(...) __android_log_print(ANDROID_LOG_ERROR, TOUCH_ASSET_LOG_TAG, __VA_ARGS__)
-
-// All five extraction/version operations use the same root as the loader.
-static const char* GetTouchExtractionStoragePath()
-{
-    const char* storageMode = SDL_getenv( "SHAR_STORAGE_MODE" );
-    const bool useSharedStorage =
-        storageMode && SDL_strcmp( storageMode, "shared" ) == 0;
-    return useSharedStorage
-        ? radGetAndroidSharedStoragePath()
-        : SDL_AndroidGetExternalStoragePath();
-}
 #endif
 
 // Increase this when you change bundled touch PNGs and want to force recopy.
 //Version 1 fue los controles táctiles al completo 
 //Version 2 (actual) es controles tactiles + iconos para la edición
 
-static const char* TOUCH_ASSET_VERSION = "2";
+static const char* TOUCH_ASSET_VERSION = "3";
 
 
 static const char* TOUCH_ASSET_FILES[] =
@@ -71,7 +59,10 @@ static const char* TOUCH_ASSET_FILES[] =
     "touch_controls/editor/2De3.png",
     "touch_controls/editor/3De3.png",
     "touch_controls/editor/moverControlesTactiles.png",
-    "touch_controls/editor/RESET.png"
+    "touch_controls/editor/RESET.png",
+
+    // mod menu
+    "touch_controls/modmenu/logo.png"
 
 };
 
@@ -187,7 +178,7 @@ bool TouchAssetExtractor::BuildOutputRoot()
 #if !defined(RAD_ANDROID)
     return true;
 #else
-    const char* storagePath = GetTouchExtractionStoragePath();
+    const char* storagePath = SDL_AndroidGetExternalStoragePath();
 
     if ( storagePath == NULL || storagePath[ 0 ] == '\0' )
     {
@@ -216,7 +207,7 @@ bool TouchAssetExtractor::NeedsExtraction() const
         return true;
     }
 
-    const char* storagePath = GetTouchExtractionStoragePath();
+    const char* storagePath = SDL_AndroidGetExternalStoragePath();
 
     if ( storagePath == NULL || storagePath[ 0 ] == '\0' )
     {
@@ -274,7 +265,7 @@ bool TouchAssetExtractor::CopyAssetFile( const char* relativePath )
         return false;
     }
 
-    const char* storagePath = GetTouchExtractionStoragePath();
+    const char* storagePath = SDL_AndroidGetExternalStoragePath();
 
     if ( storagePath == NULL || storagePath[ 0 ] == '\0' )
     {
@@ -486,7 +477,7 @@ bool TouchAssetExtractor::WriteVersionFile() const
 #if !defined(RAD_ANDROID)
     return true;
 #else
-    const char* storagePath = GetTouchExtractionStoragePath();
+    const char* storagePath = SDL_AndroidGetExternalStoragePath();
 
     if ( storagePath == NULL || storagePath[ 0 ] == '\0' )
     {
@@ -526,7 +517,7 @@ bool TouchAssetExtractor::IsVersionFileValid() const
 #if !defined(RAD_ANDROID)
     return true;
 #else
-    const char* storagePath = GetTouchExtractionStoragePath();
+    const char* storagePath = SDL_AndroidGetExternalStoragePath();
 
     if ( storagePath == NULL || storagePath[ 0 ] == '\0' )
     {

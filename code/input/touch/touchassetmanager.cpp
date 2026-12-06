@@ -10,7 +10,6 @@
 #if defined(RAD_ANDROID)
 #include <SDL.h>
 #include <SDL_system.h>
-#include <radfile.hpp>
 #include <android/log.h>
 
 #define TOUCH_ASSET_MANAGER_LOG_TAG "SimpsonsHitAndRun"
@@ -243,6 +242,12 @@ allLoaded = LoadSpriteForAsset(
     TOUCH_ASSET_EDITOR_RESET,
     "editor/RESET.png",
     "te_reset"
+) && allLoaded;
+
+allLoaded = LoadSpriteForAsset(
+    TOUCH_ASSET_MODMENU_LOGO,
+    "modmenu/logo.png",
+    "modmenu_logo"
 ) && allLoaded;
 
  //TOUCH_ASSET_MANAGER_LOGI(
@@ -649,12 +654,7 @@ bool TouchAssetManager::BuildAssetRoot()
 #if !defined(RAD_ANDROID)
     return true;
 #else
-    const char* storageMode = SDL_getenv( "SHAR_STORAGE_MODE" );
-    const bool useSharedStorage =
-        storageMode && SDL_strcmp( storageMode, "shared" ) == 0;
-    const char* storagePath = useSharedStorage
-        ? radGetAndroidSharedStoragePath()
-        : SDL_AndroidGetExternalStoragePath();
+    const char* storagePath = SDL_AndroidGetExternalStoragePath();
 
     if ( storagePath == 0 || storagePath[ 0 ] == '\0' )
     {

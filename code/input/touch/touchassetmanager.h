@@ -54,6 +54,9 @@ enum TouchAssetId
     TOUCH_ASSET_EDITOR_LAYOUT_3_3,
     TOUCH_ASSET_EDITOR_RESET,
 
+    // Mod menu
+    TOUCH_ASSET_MODMENU_LOGO,
+
     TOUCH_ASSET_COUNT
 };
 
