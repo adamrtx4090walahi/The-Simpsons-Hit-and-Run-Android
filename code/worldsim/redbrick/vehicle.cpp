@@ -2154,6 +2154,33 @@ void Vehicle::JumpOnHorn(float test)
 }
 
 
+void Vehicle::FlyOnHorn(float test, float dt)
+{
+    if(GetSimState()->GetControl() == sim::simAICtrl)
+    {
+        GetSimState()->SetControl(sim::simSimulationCtrl);
+    }
+
+    rmt::Vector& linearVel = mSimStateArticulated->GetLinearVelocity();
+
+    // Empuje vertical (supera la gravedad) y empuje hacia delante.
+    const float LIFT_MPS2    = 32.0f;
+    const float FORWARD_MPS2 = 14.0f;
+    const float MAX_CLIMB    = 22.0f;
+
+    linearVel.y += LIFT_MPS2 * test * dt;
+    if(linearVel.y > MAX_CLIMB)
+    {
+        linearVel.y = MAX_CLIMB;
+    }
+
+    rmt::Vector fwd = mVehicleFacing;
+    fwd.y = 0.0f;
+    linearVel.x += fwd.x * FORWARD_MPS2 * test * dt;
+    linearVel.z += fwd.z * FORWARD_MPS2 * test * dt;
+}
+
+
 void Vehicle::TurboOnHorn()
 {
     /*static*/ const float SECONDS_TURBO_RECHARGE = 0.5f;

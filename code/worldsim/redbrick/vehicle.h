@@ -119,6 +119,7 @@ public:
 
     // for debugging and a cheat
     void JumpOnHorn(float test);
+    void FlyOnHorn(float test, float dt);   // ModMenu: vuelo mientras se mantiene la bocina
 
     void TurboOnHorn();
     float mSecondsTillNextTurbo;
