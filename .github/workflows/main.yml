@@ -21,15 +21,15 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Instalar ndk-pkg y ffmpeg
-        uses: leleliu008/setup-ndk-pkg@v1
-
-      - name: Compilar libreria ffmpeg
+      - name: Instalar ndk-pkg y compilar ffmpeg
+        env:
+          ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/28.2.13676358
         run: |
           sudo apt-get update
-          sudo apt-get install -y nasm
+          sudo apt-get install -y nasm pkg-config cmake ninja-build python3-pip
+          pip install ndk-pkg
           ndk-pkg update
-          ndk-pkg install ffmpeg:6.0 --platform=android-21
+          ndk-pkg install android-21-arm64-v8a/ffmpeg:6.0
 
       - name: Dar permisos a Gradle
         working-directory: android-project
