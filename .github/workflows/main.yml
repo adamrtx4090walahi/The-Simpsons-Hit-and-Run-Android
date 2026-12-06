@@ -27,11 +27,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y curl nasm pkg-config cmake ninja-build
-          URL_BASE="https://raw."
-          URL_PATH="https://githubusercontent.com"
-          curl -fsSL "${URL_BASE}${URL_PATH}" -o ndk-pkg
-          chmod +x ndk-pkg
-          sudo mv ndk-pkg /usr/local/bin/
+          git clone --depth 1 https://github.com /tmp/ndk-pkg-repo
+          sudo install -m 755 /tmp/ndk-pkg-repo/ndk-pkg /usr/local/bin/ndk-pkg
           ndk-pkg setup
           ndk-pkg update
           ndk-pkg install ffmpeg:6.0 --target=android-21-arm64-v8a
