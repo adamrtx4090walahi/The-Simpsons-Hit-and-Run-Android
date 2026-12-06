@@ -32,10 +32,9 @@ jobs:
           sudo install -m 755 /tmp/ndk-pkg-repo/ndk-pkg /usr/local/bin/ndk-pkg
           ndk-pkg setup
           ndk-pkg update
-          ndk-pkg install ffmpeg --target=android-21-arm64-v8a
-          ndk-pkg bundle-prefab-aar ffmpeg --target=android-21-arm64-v8a --maven-local
-          ndk-pkg install ffmpeg --target=android-21-armeabi-v7a
-          ndk-pkg bundle-prefab-aar ffmpeg --target=android-21-armeabi-v7a --maven-local
+          ndk-pkg install android-21-arm64-v8a/ffmpeg
+          ndk-pkg install android-21-armeabi-v7a/ffmpeg
+          ndk-pkg deploy android-21-arm64-v8a,armeabi-v7a/ffmpeg
 
       - name: Dar permisos a Gradle
         working-directory: android-project
