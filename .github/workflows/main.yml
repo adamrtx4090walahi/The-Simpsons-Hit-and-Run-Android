@@ -1,0 +1,35 @@
+name: Compilar Simpsons APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "master", "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Dar permisos a Gradle
+        working-directory: android-project
+        run: chmod +x gradlew
+
+      - name: Compilar APK
+        working-directory: android-project
+        run: ./gradlew assembleDebug
+
+      - name: Guardar APK generado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Simpsons-ModMenu-APK
+          path: android-project/app/build/outputs/apk/**/*.apk
+          
