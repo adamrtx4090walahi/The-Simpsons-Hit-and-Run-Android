@@ -24,10 +24,11 @@ jobs:
       - name: Instalar ndk-pkg y compilar ffmpeg
         env:
           ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/28.2.13676358
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           sudo apt-get update
           sudo apt-get install -y curl nasm pkg-config cmake ninja-build
-          git clone --depth 1 https://github.com /tmp/ndk-pkg-repo
+          gh repo clone leleliu008/ndk-pkg /tmp/ndk-pkg-repo -- --depth=1
           sudo install -m 755 /tmp/ndk-pkg-repo/ndk-pkg /usr/local/bin/ndk-pkg
           ndk-pkg setup
           ndk-pkg update
