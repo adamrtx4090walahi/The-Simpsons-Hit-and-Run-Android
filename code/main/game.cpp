@@ -58,6 +58,7 @@
 #ifdef RAD_ANDROID
 #include <input/touch/touchcontextresolver.h>
 #include <input/touch/touchhudsystem.h>
+#include <modmenu/modmenu.h>
 #include <input/touch/touchinputadapter.h>
 #include <worldsim/avatarmanager.h>
 #include <input/touch/touchassetextractor.h>
@@ -143,6 +144,13 @@ static void UpdateTouchHudSystemFromSDLEvent( const SDL_Event& msg )
     {
         case SDL_FINGERDOWN:
         {
+            if ( ModMenu::GetInstance().HandleFingerDown(
+                    static_cast<long long>( msg.tfinger.fingerId ),
+                    msg.tfinger.x, msg.tfinger.y ) )
+            {
+                break;
+            }
+
             TouchInputAdapter::GetInstance().SetEnabled( true );
             TouchInputAdapter::GetInstance().SetTargetControllerIndex( 0 );
 
@@ -158,6 +166,13 @@ static void UpdateTouchHudSystemFromSDLEvent( const SDL_Event& msg )
 
         case SDL_FINGERMOTION:
         {
+            if ( ModMenu::GetInstance().HandleFingerMove(
+                    static_cast<long long>( msg.tfinger.fingerId ),
+                    msg.tfinger.x, msg.tfinger.y ) )
+            {
+                break;
+            }
+
             TouchHudSystem::GetInstance().HandleFingerMove(
                 static_cast<TouchHudFingerId>( msg.tfinger.fingerId ),
                 msg.tfinger.x,
@@ -170,6 +185,13 @@ static void UpdateTouchHudSystemFromSDLEvent( const SDL_Event& msg )
 
         case SDL_FINGERUP:
         {
+            if ( ModMenu::GetInstance().HandleFingerUp(
+                    static_cast<long long>( msg.tfinger.fingerId ),
+                    msg.tfinger.x, msg.tfinger.y ) )
+            {
+                break;
+            }
+
             TouchHudSystem::GetInstance().HandleFingerUp(
                 static_cast<TouchHudFingerId>( msg.tfinger.fingerId ),
                 msg.tfinger.x,
@@ -192,6 +214,13 @@ static void UpdateTouchHudSystemFromSDLEvent( const SDL_Event& msg )
     {
         case SDL_EVENT_FINGER_DOWN:
         {
+            if ( ModMenu::GetInstance().HandleFingerDown(
+                    static_cast<long long>( msg.tfinger.fingerID ),
+                    msg.tfinger.x, msg.tfinger.y ) )
+            {
+                break;
+            }
+
             TouchInputAdapter::GetInstance().SetEnabled( true );
             TouchInputAdapter::GetInstance().SetTargetControllerIndex( 0 );
 
@@ -207,6 +236,13 @@ static void UpdateTouchHudSystemFromSDLEvent( const SDL_Event& msg )
 
         case SDL_EVENT_FINGER_MOTION:
         {
+            if ( ModMenu::GetInstance().HandleFingerMove(
+                    static_cast<long long>( msg.tfinger.fingerID ),
+                    msg.tfinger.x, msg.tfinger.y ) )
+            {
+                break;
+            }
+
             TouchHudSystem::GetInstance().HandleFingerMove(
                 static_cast<TouchHudFingerId>( msg.tfinger.fingerID ),
                 msg.tfinger.x,
@@ -219,6 +255,13 @@ static void UpdateTouchHudSystemFromSDLEvent( const SDL_Event& msg )
 
         case SDL_EVENT_FINGER_UP:
         {
+            if ( ModMenu::GetInstance().HandleFingerUp(
+                    static_cast<long long>( msg.tfinger.fingerID ),
+                    msg.tfinger.x, msg.tfinger.y ) )
+            {
+                break;
+            }
+
             TouchHudSystem::GetInstance().HandleFingerUp(
                 static_cast<TouchHudFingerId>( msg.tfinger.fingerID ),
                 msg.tfinger.x,
