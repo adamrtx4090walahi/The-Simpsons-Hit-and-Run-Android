@@ -33,8 +33,8 @@ jobs:
           ndk-pkg setup
           ndk-pkg update
           ndk-pkg install android-21-arm64-v8a/ffmpeg
-          ndk-pkg install android-21-armeabi-v7a/ffmpeg
-          ndk-pkg deploy android-21-arm64-v8a,armeabi-v7a/ffmpeg
+        
+          ndk-pkg deploy android-21-arm64-v8a/ffmpeg
 
       - name: Dar permisos a Gradle
         working-directory: android-project
