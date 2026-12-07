@@ -183,7 +183,8 @@ else()
         file(GLOB_RECURSE FFMPEG_AVCODEC_LIB "${CMAKE_FIND_ROOT_PATH}/**/libavcodec.a" "$ENV{HOME}/.ndk-pkg/**/libavcodec.a")
         list(GET FFMPEG_AVCODEC_LIB 0 FFMPEG_AVCODEC_A)
         get_filename_component(FFMPEG_LIB_DIR "${FFMPEG_AVCODEC_A}" DIRECTORY)
-                file(GLOB FFMPEG_ALL_A "${FFMPEG_LIB_DIR}/*.a")
+                        file(GLOB_RECURSE FFMPEG_ALL_A "$ENV{HOME}/.ndk-pkg/installed/**/*.a" "${CMAKE_FIND_ROOT_PATH}/**/*.a")
+						
         set(FFMPEG_LIBS
             "${FFMPEG_LIB_DIR}/libavformat.a"
             "${FFMPEG_LIB_DIR}/libavcodec.a"
