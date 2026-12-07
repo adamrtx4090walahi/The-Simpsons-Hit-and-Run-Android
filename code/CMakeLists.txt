@@ -622,11 +622,11 @@ else()
         find_package(ffmpeg CONFIG REQUIRED)
         target_link_libraries(${SRR2_TARGET}
             ffmpeg::headers
-            ffmpeg::libavcodec.so
-            ffmpeg::libavformat.so
-            ffmpeg::libavutil.so
-            ffmpeg::libswresample.so
-            ffmpeg::libswscale.so
+            ffmpeg::avcodec
+            ffmpeg::avformat
+            ffmpeg::avutil
+            ffmpeg::swresample
+            ffmpeg::swscale
         )
     else()
         target_link_libraries(${SRR2_TARGET} PkgConfig::FFmpeg)
