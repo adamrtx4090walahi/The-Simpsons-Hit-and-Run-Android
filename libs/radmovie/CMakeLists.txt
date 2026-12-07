@@ -122,21 +122,12 @@ endif()
 # ✅ Linkear FFmpeg SOLO si NO usas Bink y estás en Android
 # ✅ Android + FFmpeg: asegurar includes y libs
 # ✅ Android + FFmpeg (Prefab): localizar headers y libs
-if(ANDROID AND NOT SRR2_USE_BINK)
-    find_package(ffmpeg CONFIG REQUIRED)
 
-    # headers
-    target_link_libraries(radmovie PRIVATE ffmpeg::headers)
-
-    # libs (elige .so o .a según prefieras)
-    target_link_libraries(radmovie PRIVATE
-        ffmpeg::avcodec
-        ffmpeg::avformat
-        ffmpeg::avutil
-        ffmpeg::swresample
-        ffmpeg::swscale
-    )
+    if(ANDROID AND NOT SRR2_USE_BINK)
+    target_include_directories(radmovie PRIVATE ${FFMPEG_INCLUDE_DIRS})
+    target_link_libraries(radmovie PRIVATE ${FFMPEG_LIBS})
 endif()
+
 
 
 
