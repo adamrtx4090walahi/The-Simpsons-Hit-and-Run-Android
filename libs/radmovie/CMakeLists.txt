@@ -130,11 +130,11 @@ if(ANDROID AND NOT SRR2_USE_BINK)
 
     # libs (elige .so o .a según prefieras)
     target_link_libraries(radmovie PRIVATE
-        ffmpeg::libavcodec.so
-        ffmpeg::libavformat.so
-        ffmpeg::libavutil.so
-        ffmpeg::libswresample.so
-        ffmpeg::libswscale.so
+        ffmpeg::avcodec
+        ffmpeg::avformat
+        ffmpeg::avutil
+        ffmpeg::swresample
+        ffmpeg::swscale
     )
 endif()
 
