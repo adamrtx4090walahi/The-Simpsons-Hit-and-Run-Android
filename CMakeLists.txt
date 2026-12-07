@@ -176,12 +176,13 @@ else()
 	else()
 		# ✅ ANDROID: obtener FFmpeg desde Prefab (AAR com.fpliu...:ffmpeg)
     # Prefab expone un paquete CMake. Normalmente se encuentra con find_package().
-           file(GLOB_RECURSE FFMPEG_INC_DIR "/root/.ndk-pkg/**/include/libavcodec/avcodec.h" "/home/runner/.ndk-pkg/**/include/libavcodec/avcodec.h")
+            file(GLOB_RECURSE FFMPEG_INC_DIR "${CMAKE_FIND_ROOT_PATH}/**/avcodec.h" "$ENV{HOME}/.ndk-pkg/**/avcodec.h")
         list(GET FFMPEG_INC_DIR 0 FFMPEG_AVCODEC_H)
         get_filename_component(FFMPEG_AVCODEC_DIR "${FFMPEG_AVCODEC_H}" DIRECTORY)
         get_filename_component(FFMPEG_INCLUDE_DIRS "${FFMPEG_AVCODEC_DIR}" DIRECTORY)
-        get_filename_component(FFMPEG_ROOT_DIR "${FFMPEG_INCLUDE_DIRS}" DIRECTORY)
-        set(FFMPEG_LIB_DIR "${FFMPEG_ROOT_DIR}/lib")
+        file(GLOB_RECURSE FFMPEG_AVCODEC_LIB "${CMAKE_FIND_ROOT_PATH}/**/libavcodec.a" "$ENV{HOME}/.ndk-pkg/**/libavcodec.a")
+        list(GET FFMPEG_AVCODEC_LIB 0 FFMPEG_AVCODEC_A)
+        get_filename_component(FFMPEG_LIB_DIR "${FFMPEG_AVCODEC_A}" DIRECTORY)
         set(FFMPEG_LIBS
             "${FFMPEG_LIB_DIR}/libavformat.a"
             "${FFMPEG_LIB_DIR}/libavcodec.a"
@@ -191,6 +192,8 @@ else()
         )
         set(SRR2_FFMPEG_LIBS ${FFMPEG_LIBS})
         include_directories("${FFMPEG_INCLUDE_DIRS}")
+		
+        
 		
         
 		
