@@ -192,6 +192,8 @@ else()
             "${FFMPEG_LIB_DIR}/libavutil.a"
 					 
             ${FFMPEG_ALL_A}
+		    ${FFMPEG_ALL_A}
+					 
             mediandk
             android
             z
