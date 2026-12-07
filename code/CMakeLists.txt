@@ -618,16 +618,11 @@ endif()
 if(SRR2_USE_BINK)
     target_link_libraries(${SRR2_TARGET} bink)
 else()
-    if(ANDROID)
-        find_package(ffmpeg CONFIG REQUIRED)
-        target_link_libraries(${SRR2_TARGET}
-            ffmpeg::headers
-            ffmpeg::avcodec
-            ffmpeg::avformat
-            ffmpeg::avutil
-            ffmpeg::swresample
-            ffmpeg::swscale
-        )
+            if(ANDROID)
+            target_include_directories(${SRR2_TARGET} PRIVATE ${FFMPEG_INCLUDE_DIRS})
+            target_link_libraries(${SRR2_TARGET} ${FFMPEG_LIBS})
+			
+        
     else()
         target_link_libraries(${SRR2_TARGET} PkgConfig::FFmpeg)
     endif()
