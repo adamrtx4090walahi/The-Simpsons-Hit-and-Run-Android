@@ -5,7 +5,8 @@ plugins {
 android {
     namespace = "org.libsdl.app"
     compileSdkVersion 35
-    ndkVersion = "28.2.13676358"
+    ndkPath "/home/runner/.uppm/installed/android-ndk-r30"
+    
 
     defaultConfig {
         applicationId "com.c4rlox.simpsons"
