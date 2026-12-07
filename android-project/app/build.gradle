@@ -6,8 +6,9 @@ android {
     namespace = "org.libsdl.app"
     compileSdkVersion 35
     ndkPath "/home/runner/.uppm/installed/android-ndk-r30"
+    ndkVersion = "30.0.16248370"
     
-
+ 
     defaultConfig {
         applicationId "com.c4rlox.simpsons"
         minSdkVersion 24
