@@ -183,12 +183,22 @@ else()
         file(GLOB_RECURSE FFMPEG_AVCODEC_LIB "${CMAKE_FIND_ROOT_PATH}/**/libavcodec.a" "$ENV{HOME}/.ndk-pkg/**/libavcodec.a")
         list(GET FFMPEG_AVCODEC_LIB 0 FFMPEG_AVCODEC_A)
         get_filename_component(FFMPEG_LIB_DIR "${FFMPEG_AVCODEC_A}" DIRECTORY)
+                file(GLOB FFMPEG_ALL_A "${FFMPEG_LIB_DIR}/*.a")
         set(FFMPEG_LIBS
             "${FFMPEG_LIB_DIR}/libavformat.a"
             "${FFMPEG_LIB_DIR}/libavcodec.a"
             "${FFMPEG_LIB_DIR}/libswresample.a"
             "${FFMPEG_LIB_DIR}/libswscale.a"
             "${FFMPEG_LIB_DIR}/libavutil.a"
+					 
+            ${FFMPEG_ALL_A}
+            mediandk
+            android
+            z
+            m
+        
+        
+		
         )
         set(SRR2_FFMPEG_LIBS ${FFMPEG_LIBS})
         include_directories("${FFMPEG_INCLUDE_DIRS}")
