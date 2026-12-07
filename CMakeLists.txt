@@ -184,7 +184,7 @@ else()
         list(GET FFMPEG_AVCODEC_LIB 0 FFMPEG_AVCODEC_A)
         get_filename_component(FFMPEG_LIB_DIR "${FFMPEG_AVCODEC_A}" DIRECTORY)
                         file(GLOB_RECURSE FFMPEG_ALL_A "$ENV{HOME}/.ndk-pkg/installed/**/*.a" "${CMAKE_FIND_ROOT_PATH}/**/*.a")
-					    list(FILTER FFMPEG_ALL_A EXCLUDE REGEX "libx264\\.a$")
+					    
 								
         set(FFMPEG_LIBS
             "${FFMPEG_LIB_DIR}/libavformat.a"
