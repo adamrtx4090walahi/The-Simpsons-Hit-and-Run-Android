@@ -32,7 +32,9 @@ jobs:
           sudo install -m 755 /tmp/ndk-pkg-repo/ndk-pkg /usr/local/bin/ndk-pkg
           ndk-pkg setup
           ndk-pkg update
-          ndk-pkg install --build-from-source android-21-arm64-v8a/x264
+          ndk-pkg install --no-prebuilt android-21-arm64-v8a/x264
+          
+          
           ndk-pkg install android-21-arm64-v8a/ffmpeg
 
         
