@@ -24,6 +24,7 @@ jobs:
       - name: Instalar ndk-pkg y compilar ffmpeg
         env:
           ANDROID_NDK_ROOT: /home/runner/.uppm/installed/android-ndk-r30
+          
         
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
