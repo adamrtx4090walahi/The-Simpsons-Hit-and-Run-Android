@@ -176,22 +176,24 @@ else()
 	else()
 		# ✅ ANDROID: obtener FFmpeg desde Prefab (AAR com.fpliu...:ffmpeg)
     # Prefab expone un paquete CMake. Normalmente se encuentra con find_package().
-    find_package(ffmpeg CONFIG REQUIRED)
-            foreach(lib avcodec avformat avutil swresample swscale)
-            if(TARGET ffmpeg::${lib} AND NOT TARGET ffmpeg::lib${lib}.so)
-                add_library(ffmpeg::lib${lib}.so ALIAS ffmpeg::${lib})
-            endif()
-        endforeach()
+           file(GLOB_RECURSE FFMPEG_INC_DIR "/root/.ndk-pkg/**/include/libavcodec/avcodec.h" "/home/runner/.ndk-pkg/**/include/libavcodec/avcodec.h")
+        list(GET FFMPEG_INC_DIR 0 FFMPEG_AVCODEC_H)
+        get_filename_component(FFMPEG_AVCODEC_DIR "${FFMPEG_AVCODEC_H}" DIRECTORY)
+        get_filename_component(FFMPEG_INCLUDE_DIRS "${FFMPEG_AVCODEC_DIR}" DIRECTORY)
+        get_filename_component(FFMPEG_ROOT_DIR "${FFMPEG_INCLUDE_DIRS}" DIRECTORY)
+        set(FFMPEG_LIB_DIR "${FFMPEG_ROOT_DIR}/lib")
+        set(FFMPEG_LIBS
+            "${FFMPEG_LIB_DIR}/libavformat.a"
+            "${FFMPEG_LIB_DIR}/libavcodec.a"
+            "${FFMPEG_LIB_DIR}/libswresample.a"
+            "${FFMPEG_LIB_DIR}/libswscale.a"
+            "${FFMPEG_LIB_DIR}/libavutil.a"
+        )
+        set(SRR2_FFMPEG_LIBS ${FFMPEG_LIBS})
+        include_directories("${FFMPEG_INCLUDE_DIRS}")
 		
-    # ✅ Creamos una "lista" de targets/librerías para linkear después donde toque.
-    # Nota: los nombres exactos pueden variar según el paquete; si falla, te digo cómo inspeccionarlos.
-    set(SRR2_FFMPEG_LIBS
-        ffmpeg::avcodec
-        ffmpeg::avformat
-        ffmpeg::avutil
-        ffmpeg::swresample
-        ffmpeg::swscale
-		)
+        
+		
 	endif()
 endif()
 
