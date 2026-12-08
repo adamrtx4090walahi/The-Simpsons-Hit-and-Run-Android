@@ -302,6 +302,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch")
 endif()
 
 if(ANDROID)
-    target_link_options( main PRIVATE -Wl,-z,notext)
+        add_link_options(-Wl,-z,notext -Wl,--allow-multiple-definition)
 endif()
 
