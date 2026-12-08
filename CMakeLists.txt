@@ -302,6 +302,6 @@ if(CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch")
 endif()
 
 if(ANDROID)
-    target_link_options(${PROJECT_NAME} PRIVATE -Wl,-z,notext)
+    target_link_options( main PRIVATE -Wl,-z,notext)
 endif()
 
