@@ -300,3 +300,8 @@ if(CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch")
 		ROMFS romfs
 	)
 endif()
+
+if(ANDROID)
+    target_link_options(${PROJECT_NAME} PRIVATE -Wl,-z,notext)
+endif()
+
