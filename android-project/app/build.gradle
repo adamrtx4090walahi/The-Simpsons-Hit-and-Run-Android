@@ -23,8 +23,10 @@ android {
                         "-DANDROID_STL=c++_shared",
                         "-DANDROID=ON",
                         "-DSRR2_REGION=PAL",
-                        "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-z,notext -Wl,--allow-multiple-definition -lGLESv1_CM",
-                        "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,notext -Wl,--allow-multiple-definition -lGLESv1_CM"
+                        "-DCMAKE_EXE_LINKER_FLAGS=-Wl,-z,notext -Wl,--allow-multiple-definition -lGLESv1_CM -lOpenSLES",
+                        "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,notext -Wl,--allow-multiple-definition -lGLESv1_CM -lOpenSLES"
+                
+                        
                 
                         
                 
