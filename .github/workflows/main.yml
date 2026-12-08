@@ -35,6 +35,8 @@ jobs:
           ndk-pkg setup
           ndk-pkg update
           sed -i 's/--disable-shared/--disable-asm --disable-shared/g' ~/.ndk-pkg/repos.d/official-core/formula/ffmpeg.yml
+          sed -i 's/cmakew/cmakew -DENABLE_ASSEMBLY=OFF/g' ~/.ndk-pkg/repos.d/official-core/formula/x265.yml
+          
           
           ndk-pkg install android-21-arm64-v8a/ffmpeg
           
