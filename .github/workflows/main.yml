@@ -34,7 +34,8 @@ jobs:
           sudo install -m 755 /tmp/ndk-pkg-repo/ndk-pkg /usr/local/bin/ndk-pkg
           ndk-pkg setup
           ndk-pkg update
-          sed -i 's/--disable-shared/--disable-asm --disable-shared/g; s/--enable-libx265//g' ~/.ndk-pkg/repos.d/official-core/formula/ffmpeg.yml
+          sed -i 's/--disable-shared/--disable-asm --disable-shared/g; s/--enable-libx265//g; s/--enable-libdav1d//g' ~/.ndk-pkg/repos.d/official-core/formula/ffmpeg.yml
+          
           
           
           
