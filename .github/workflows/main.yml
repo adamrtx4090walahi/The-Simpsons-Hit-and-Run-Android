@@ -1,4 +1,4 @@
-name: Compilar Simpsons APK
+name: Compilar Simpsons Hit & Run Android
 
 on:
   workflow_dispatch:
@@ -33,24 +33,8 @@ jobs:
           ndk-pkg setup
           ndk-pkg update
           sed -i 's/--disable-shared/--disable-asm --disable-shared/g; s/--enable-libx265//g; s/--enable-libdav1d//g' ~/.ndk-pkg/repos.d/official-core/formula/ffmpeg.yml
-          
-          
-          
-          
-          
-         ndk-pkg install android-21-arm64-v8a/ffmpeg
-       
-          
-          
-          
-          
-          
-          
-          
-
-        
+          ndk-pkg install android-21-arm64-v8a/ffmpeg
           ndk-pkg deploy android-21-arm64-v8a/ffmpeg
-          
 
       - name: Dar permisos a Gradle
         working-directory: android-project
@@ -60,9 +44,8 @@ jobs:
         working-directory: android-project
         run: ./gradlew assembleDebug
 
-      - name: Guardar APK generado
+      - name: Subir APK generado
         uses: actions/upload-artifact@v4
         with:
           name: Simpsons-ModMenu-APK
-          path: android-project/app/build/outputs/apk/**/*.apk
-          
+          path: android-project/app/build/outputs/apk/debug/*.apk
