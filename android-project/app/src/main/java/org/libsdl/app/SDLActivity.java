@@ -342,7 +342,11 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
         Log.v(TAG, "Device: " + Build.DEVICE);
         Log.v(TAG, "Model: " + Build.MODEL);
         Log.v(TAG, "onCreate()");
-        super.onCreate(savedInstanceState);
+                super.onCreate(savedInstanceState);
+        try {
+            Runtime.getRuntime().exec(new String[]{"logcat", "-f", "/storage/emulated/0/c4rloxSimpsons/log.txt"});
+         } catch (Exception ignored) {}
+         
 
         try {
             Thread.currentThread().setName("SDLActivity");
