@@ -778,13 +778,22 @@ tEntity* tSpriteLoader::LoadObject(tChunkFile* f, tEntityStore* store)
                 }
                 break;
             case Pure3D::Texture::IMAGE:
-                 {
-                      if (images)
-                      {
-                            images[count] = LoadTexture(f,32);
-                            images[count]->AddRef();
-                            count++;
-                      }
+                 
+            if (images)
+{
+    images[count] = LoadTexture(f,32);
+    if (images[count])
+    {
+        images[count]->AddRef();
+        count++;
+    }
+}
+                
+                      
+                            
+                            
+                            
+                      
                       else
                       {
                           image = LoadImage(f, 32);
@@ -808,7 +817,8 @@ tEntity* tSpriteLoader::LoadObject(tChunkFile* f, tEntityStore* store)
         image->Release();
         return sprite;
     }
-    else if (images)
+    else if (images && count > 0)
+        
     {
          tShader* mat = p3d::find<tShader>(store, shader);
          tSprite* sprite = new tSprite(images, imageWidth, imageHeight, imageCount, mat, 1, nativeX, nativeY, converter);
@@ -837,7 +847,8 @@ tImage* tSpriteLoader::LoadImage(tChunkFile* f, int depth /*=32*/)
     bool palettized = f->GetLong() == 1;
     bool alpha = f->GetLong() == 1;
     unsigned format = f->GetLong();
-
+    if (!imageFactory) return NULL;
+    
     imageFactory->SetDesiredDepth(bpp);
 
     while(f->ChunksRemaining())
@@ -888,7 +899,8 @@ tTexture* tSpriteLoader::LoadTexture(tChunkFile* f, int depth /*=32*/)
     bool palettized = f->GetLong() == 1;
     bool alpha = f->GetLong() == 1;
     unsigned format = f->GetLong();
-
+    if (!imageFactory) return NULL;
+    
     imageFactory->SetDesiredDepth(bpp);
     switch(format)
     {
