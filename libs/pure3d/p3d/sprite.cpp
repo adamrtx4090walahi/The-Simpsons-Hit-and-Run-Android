@@ -799,7 +799,7 @@ tEntity* tSpriteLoader::LoadObject(tChunkFile* f, tEntityStore* store)
                           image = LoadImage(f, 32);
                       }
 
-                 }
+                 
                  break;
 
             default:
