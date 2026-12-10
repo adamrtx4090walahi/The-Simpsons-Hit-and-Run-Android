@@ -58,6 +58,8 @@ endif()
 # Android (define BEFORE add_subdirectory so libs/code see it)
 if(ANDROID OR CMAKE_SYSTEM_NAME STREQUAL "Android")
 	add_definitions(-DRAD_ANDROID)
+	add_compile_options(-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0)
+	
 	set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -llog -landroid -lEGL -lGLESv2")
 endif()
 
