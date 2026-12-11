@@ -510,7 +510,7 @@ void pglDisplay::SetGamma(float r, float g, float b)
     }
 
 #if SDL_MAJOR_VERSION < 3
-    SDL_SetWindowGammaRamp(win, gamma[0], gamma[1], gamma[2]);
+    //SDL_SetWindowGammaRamp(win, gamma[0], gamma[1], gamma[2]);
 #endif
 }
 
