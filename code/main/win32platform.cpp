@@ -341,11 +341,11 @@ bool Win32Platform::InitializeWindow()
 #ifdef RAD_ANDROID
 
     // Attempt #1 : GLES3
-#if SDL_MAJOR_VERSION < 3
+#if SDL_MAJOR_VERSION < 2
     SDL_GL_ResetAttributes();
 #endif
     SDL_GL_SetAttribute( SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES );
-    SDL_GL_SetAttribute( SDL_GL_CONTEXT_MAJOR_VERSION, 3 );
+    SDL_GL_SetAttribute( SDL_GL_CONTEXT_MAJOR_VERSION, 2 );
     SDL_GL_SetAttribute( SDL_GL_CONTEXT_MINOR_VERSION, 0 );
 
 #else // !RAD_ANDROID
