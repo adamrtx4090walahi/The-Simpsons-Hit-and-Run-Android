@@ -18,8 +18,10 @@ static inline GLenum PickPixelFormat(pddiPixelFormat format)
 {
     switch (format)
     {
-    case PDDI_PIXEL_RGB888: return GL_BGRA_EXT;
-    case PDDI_PIXEL_ARGB8888: return GL_BGRA_EXT;
+    case PDDI_PIXEL_RGB888: return GL_RGBA;
+    case PDDI_PIXEL_ARGB8888: return GL_RGBA;
+        
+    
 #ifdef RAD_VITAGL
     case PDDI_PIXEL_DXT1: return GL_COMPRESSED_RGB_S3TC_DXT1_EXT;
     case PDDI_PIXEL_DXT3: return GL_COMPRESSED_RGBA_S3TC_DXT3_EXT;
@@ -214,7 +216,8 @@ bool pglTexture::Create(int x, int y, int bpp, int alphaDepth, int nMip, pddiTex
     log2X = fastlog2(xSize);
     log2Y = fastlog2(ySize);
 
-#ifndef RAD_VITA
+#if !defined(RAD_VITA) && !defined(RAD_ANDROID)
+    
     if((log2X == -1) || (log2Y == -1))
     {
         lastError = PDDI_TEX_NOT_POW_2;
