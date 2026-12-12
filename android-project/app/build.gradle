@@ -71,6 +71,7 @@ android {
         }
         releaseWithLogs {
             initWith release
+            signingConfig signingConfigs.debug
             debuggable true
             jniDebuggable true
             minifyEnabled false
